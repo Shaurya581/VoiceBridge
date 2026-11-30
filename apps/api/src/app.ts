@@ -18,7 +18,11 @@ export function createApp(database: DatabaseClient | null = null) {
     next();
   });
   app.use(helmet());
-  app.use(cors({ origin: process.env.WEB_ORIGIN ?? 'http://localhost:5173' }));
+  const allowedOrigins = (process.env.WEB_ORIGIN ?? 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  app.use(cors({ origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins }));
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: false, limit: '1mb' }));
 

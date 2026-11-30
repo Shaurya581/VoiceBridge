@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+**/dist
+.git
+.env
+.env.*
+*.md
+.vscode
+.cursor
+apps/web/src
+apps/web/public
+apps/web/index.html

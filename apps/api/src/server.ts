@@ -8,8 +8,9 @@ const app = createApp(database);
 const port = Number(process.env.PORT ?? 4000);
 const stopWorker = database ? startDeadlineWorker(database) : () => undefined;
 
-const server = app.listen(port, () => {
-  console.info(JSON.stringify({ event: 'server_started', port, databaseConfigured: database !== null }));
+const host = process.env.HOST ?? '0.0.0.0';
+const server = app.listen(port, host, () => {
+  console.info(JSON.stringify({ event: 'server_started', host, port, databaseConfigured: database !== null }));
 });
 
 async function shutdown() {

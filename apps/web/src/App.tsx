@@ -62,12 +62,15 @@ function translitHinglish(text: string): string {
   return p.split(/(\s+)/u).map(s => /^\s+$/u.test(s) ? s : _tw(s)).join('');
 }
 
+const apiBaseUrl = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   const token = localStorage.getItem('voicebridge.token');
   if (token) headers.set('Authorization', `Bearer ${token}`);
   if (init.body && !(init.body instanceof FormData)) headers.set('Content-Type', 'application/json');
-  const response = await fetch(path, { ...init, headers });
+  const url = path.startsWith('/') ? `${apiBaseUrl}${path}` : path;
+  const response = await fetch(url, { ...init, headers });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload.error ?? 'Something went wrong. Please try again.');
   return payload as T;
